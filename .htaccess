@@ -7,5 +7,8 @@ DirectoryIndex index.php
     Require all denied
 </FilesMatch>
 
+# Repositorio Git (contiene el historial del código)
+RedirectMatch 403 /\.git(/|$)
+
 # Carpetas de respaldo
 RedirectMatch 403 ^/.*/_respaldo[^/]*/
