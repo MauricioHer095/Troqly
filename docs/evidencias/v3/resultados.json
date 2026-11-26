@@ -1,0 +1,1136 @@
+[
+ {
+  "requisito": "RF01",
+  "prueba": "Casilla de términos con enlaces",
+  "resultado": "PASA",
+  "evidencia": "checkbox + enlaces a terminos.php y privacidad.php"
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Validación en tiempo real de la contraseña",
+  "resultado": "PASA",
+  "evidencia": "reglas cumplidas: \"abc\"=0/3, \"Segura123\"=3/3"
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Validación en tiempo real del correo",
+  "resultado": "PASA",
+  "evidencia": "aviso: \"Revisa el formato del correo (ejemplo: nombre@correo.com).\""
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Rechazo en servidor: contraseña débil",
+  "resultado": "PASA",
+  "evidencia": "mensaje mostrado, cuenta no creada"
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Rechazo en servidor: teléfono inválido",
+  "resultado": "PASA",
+  "evidencia": "mensaje mostrado, cuenta no creada"
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Rechazo en servidor: correo inválido",
+  "resultado": "PASA",
+  "evidencia": "mensaje mostrado, cuenta no creada"
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Rechazo en servidor: sin aceptar términos",
+  "resultado": "PASA",
+  "evidencia": "mensaje mostrado, cuenta no creada"
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Rechazo en servidor: correo repetido",
+  "resultado": "PASA",
+  "evidencia": "mensaje mostrado, cuenta no creada"
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Rechazo en servidor: confirmación distinta",
+  "resultado": "PASA",
+  "evidencia": "mensaje mostrado, cuenta no creada"
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Ninguna cuenta inválida creada",
+  "resultado": "PASA",
+  "evidencia": "cuentas creadas con datos inválidos: 0"
+ },
+ {
+  "requisito": "RNF01",
+  "prueba": "CSRF: registro sin token",
+  "resultado": "PASA",
+  "evidencia": "HTTP 400"
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Registro válido",
+  "resultado": "PASA",
+  "evidencia": "redirige a login con \"¡Cuenta creada!\""
+ },
+ {
+  "requisito": "RF01",
+  "prueba": "Contraseña con hash bcrypt y términos registrados",
+  "resultado": "PASA",
+  "evidencia": "hash=$2y$10$…, terminos_aceptados=2026-11-19 17:34:22"
+ },
+ {
+  "requisito": "RF02",
+  "prueba": "Login correcto",
+  "resultado": "PASA",
+  "evidencia": "redirige al inicio con sesión"
+ },
+ {
+  "requisito": "RF02",
+  "prueba": "Regenera el identificador de sesión",
+  "resultado": "PASA",
+  "evidencia": "antes=b8l5un después=uk61al"
+ },
+ {
+  "requisito": "RNF01",
+  "prueba": "Cookie de sesión HttpOnly y SameSite=Lax",
+  "resultado": "PASA",
+  "evidencia": "HttpOnly=true SameSite=Lax"
+ },
+ {
+  "requisito": "RF02",
+  "prueba": "Logout por GET no cierra sesión",
+  "resultado": "PASA",
+  "evidencia": "GET logout.php solo redirige"
+ },
+ {
+  "requisito": "RF02",
+  "prueba": "Logout por POST cierra sesión",
+  "resultado": "PASA",
+  "evidencia": "perfil.php pide login después de salir"
+ },
+ {
+  "requisito": "RF02",
+  "prueba": "Error genérico (no revela si la cuenta existe)",
+  "resultado": "PASA",
+  "evidencia": "\"Correo o contraseña incorrectos.\""
+ },
+ {
+  "requisito": "RNF01",
+  "prueba": "Sin redirección abierta tras login",
+  "resultado": "PASA",
+  "evidencia": "destino: http://127.0.0.1:8100/index.php"
+ },
+ {
+  "requisito": "RF19",
+  "prueba": "Login correcto reinicia el contador",
+  "resultado": "PASA",
+  "evidencia": "tras 3 fallos=3, tras login correcto=0"
+ },
+ {
+  "requisito": "RF19",
+  "prueba": "Bloqueo de 15 minutos al quinto intento fallido",
+  "resultado": "PASA",
+  "evidencia": "aviso: \"Por seguridad, tu cuenta está bloqueada 15 minutos por 5 intentos fallidos (te enviamos un correo). Podrás intentar de nuevo en 15:00.\"; bloqueado ~15 min"
+ },
+ {
+  "requisito": "RF19",
+  "prueba": "Correo automático al bloquearse la cuenta",
+  "resultado": "PASA",
+  "evidencia": "correo \"Tu cuenta de Troqly se bloqueó temporalmente\" con enlace a recuperar.php (modo demostración: logs/correo_salida.log)"
+ },
+ {
+  "requisito": "RF19",
+  "prueba": "Botón \"Entrar\" deshabilitado con cuenta regresiva",
+  "resultado": "PASA",
+  "evidencia": "botón disabled; reloj 15:00 → 14:58"
+ },
+ {
+  "requisito": "RF19",
+  "prueba": "Recargar la página no salta el bloqueo (tiempo del servidor)",
+  "resultado": "PASA",
+  "evidencia": "tras recargar: botón disabled, reloj 14:58 (servidor: 898 s)"
+ },
+ {
+  "requisito": "RF19",
+  "prueba": "El bloqueo solo aplica a la cuenta bloqueada",
+  "resultado": "PASA",
+  "evidencia": "con otro correo el botón se habilita; con el bloqueado vuelve a deshabilitarse"
+ },
+ {
+  "requisito": "RF19",
+  "prueba": "Contraseña correcta rechazada durante el bloqueo (servidor)",
+  "resultado": "PASA",
+  "evidencia": "POST directo con la contraseña correcta: sigue en login con el aviso de bloqueo"
+ },
+ {
+  "requisito": "RF19",
+  "prueba": "Acceso normal al vencer el bloqueo",
+  "resultado": "PASA",
+  "evidencia": "botón habilitado y login correcto después de los 15 minutos"
+ },
+ {
+  "requisito": "RNF10",
+  "prueba": "Bloqueo registrado en el log",
+  "resultado": "PASA",
+  "evidencia": "evento cuenta_bloqueada presente"
+ },
+ {
+  "requisito": "RF20",
+  "prueba": "Mismo mensaje exista o no el correo",
+  "resultado": "PASA",
+  "evidencia": "\"Si el correo está registrado, te enviamos un enlace para crear una nueva contraseña. El enlace vence en 15 minutos.\""
+ },
+ {
+  "requisito": "RF20",
+  "prueba": "Correo con enlace de un solo uso",
+  "resultado": "PASA",
+  "evidencia": "enlace con token de 64 hex en el correo (modo demostración: logs/correo_salida.log)"
+ },
+ {
+  "requisito": "RF20",
+  "prueba": "Token guardado como hash y vence en 15 min",
+  "resultado": "PASA",
+  "evidencia": "token en BD ≠ token del correo; vigencia=15 min"
+ },
+ {
+  "requisito": "RF20",
+  "prueba": "La nueva contraseña cumple la política",
+  "resultado": "PASA",
+  "evidencia": "contraseña \"debil\" rechazada"
+ },
+ {
+  "requisito": "RF20",
+  "prueba": "Cambio de contraseña con el enlace",
+  "resultado": "PASA",
+  "evidencia": "redirige a login"
+ },
+ {
+  "requisito": "RF20",
+  "prueba": "Entrar con la nueva contraseña",
+  "resultado": "PASA",
+  "evidencia": "login con NuevaClave9"
+ },
+ {
+  "requisito": "RF20",
+  "prueba": "El enlace usado queda invalidado",
+  "resultado": "PASA",
+  "evidencia": "reusar el enlace muestra error"
+ },
+ {
+  "requisito": "RF20",
+  "prueba": "Un enlace vencido no funciona",
+  "resultado": "PASA",
+  "evidencia": "token con expira en el pasado rechazado"
+ },
+ {
+  "requisito": "RNF10",
+  "prueba": "Recuperación y cambio registrados sin el token",
+  "resultado": "PASA",
+  "evidencia": "eventos presentes; el token no aparece en el log"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Código QR legible con la clave correcta",
+  "resultado": "PASA",
+  "evidencia": "QR decodificado con OpenCV = otpauth URI (otpauth://totp/Troqly%3Adiego%40troqly.t…)"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Código incorrecto no activa 2FA",
+  "resultado": "PASA",
+  "evidencia": "sigue desactivado"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Activación con código válido",
+  "resultado": "PASA",
+  "evidencia": "usa_2fa=1"
+ },
+ {
+  "requisito": "RNF03",
+  "prueba": "Secreto 2FA cifrado en la BD",
+  "resultado": "PASA",
+  "evidencia": "secreto_2fa no contiene la clave en claro (AES-256-GCM)"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Login pide el código",
+  "resultado": "PASA",
+  "evidencia": "redirige a login_2fa.php"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Sin código no hay sesión",
+  "resultado": "PASA",
+  "evidencia": "perfil.php sigue pidiendo login"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Código incorrecto rechazado",
+  "resultado": "PASA",
+  "evidencia": "mensaje de error"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Código vigente da acceso",
+  "resultado": "PASA",
+  "evidencia": "sesión iniciada"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Un código ya usado no se puede reutilizar",
+  "resultado": "PASA",
+  "evidencia": "mismo código rechazado en un segundo login"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Código vencido rechazado",
+  "resultado": "PASA",
+  "evidencia": "código de hace 2 minutos rechazado"
+ },
+ {
+  "requisito": "RF18",
+  "prueba": "Desactivar exige la contraseña",
+  "resultado": "PASA",
+  "evidencia": "contraseña incorrecta: sigue activo; correcta: desactivado"
+ },
+ {
+  "requisito": "RF06",
+  "prueba": "Tarjetas con foto, título, categoría, fecha y dueño",
+  "resultado": "PASA",
+  "evidencia": "12 tarjetas en la página 1 (12 por página)"
+ },
+ {
+  "requisito": "RF06",
+  "prueba": "Sin correos ni teléfonos en el listado",
+  "resultado": "PASA",
+  "evidencia": "el HTML no contiene correos ni teléfonos"
+ },
+ {
+  "requisito": "RF06",
+  "prueba": "Orden del más reciente al más antiguo",
+  "resultado": "PASA",
+  "evidencia": "primeros ids: 15, 14, 13"
+ },
+ {
+  "requisito": "RF06",
+  "prueba": "Paginación",
+  "resultado": "PASA",
+  "evidencia": "página 2: 3 artículos"
+ },
+ {
+  "requisito": "RF06",
+  "prueba": "Parámetro de página inválido no rompe la página",
+  "resultado": "PASA",
+  "evidencia": "pagina=abc muestra la página 1"
+ },
+ {
+  "requisito": "RF07",
+  "prueba": "Búsqueda por texto",
+  "resultado": "PASA",
+  "evidencia": "\"libro\" → 2 resultados: libro de física universitaria | libro de cálculo de stewart"
+ },
+ {
+  "requisito": "RF07",
+  "prueba": "Búsqueda en la descripción",
+  "resultado": "PASA",
+  "evidencia": "encuentra la taza por su descripción"
+ },
+ {
+  "requisito": "RF07",
+  "prueba": "Filtro por categoría",
+  "resultado": "PASA",
+  "evidencia": "Electrónica → 4"
+ },
+ {
+  "requisito": "RF07",
+  "prueba": "Sin resultados muestra aviso",
+  "resultado": "PASA",
+  "evidencia": "aviso \"No encontramos artículos…\""
+ },
+ {
+  "requisito": "RF07",
+  "prueba": "Comodín % se trata como texto",
+  "resultado": "PASA",
+  "evidencia": "\"%\" no devuelve todo el catálogo"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "XSS en la búsqueda: petición detenida con error genérico",
+  "resultado": "PASA",
+  "evidencia": "HTTP 400, sin resultados ni detalles técnicos"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "El intento queda en logs/security.log",
+  "resultado": "PASA",
+  "evidencia": "[2026-11-19 17:35:32.580 -06:00] IP=127.0.0.1 | GET /index.php | Motivo: XSS/HTML - etiqueta HTML peligrosa | Campo: q | Usuario: 2 | Fragme"
+ },
+ {
+  "requisito": "RNF01",
+  "prueba": "HTML no peligroso en la búsqueda se muestra escapado",
+  "resultado": "PASA",
+  "evidencia": "el término <b>libro</b> aparece como texto en el buscador"
+ },
+ {
+  "requisito": "RF07",
+  "prueba": "Categoría fuera del catálogo se ignora",
+  "resultado": "PASA",
+  "evidencia": "muestra el listado completo"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "El navegador impide publicar sin foto",
+  "resultado": "PASA",
+  "evidencia": "aviso \"La foto es obligatoria\" sin enviar"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: sin foto",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: foto de otro dominio",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: foto de otra cuenta de Cloudinary",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: URL con comillas (XSS)",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: <script> en la descripción",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: formato GIF",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: categoría inventada",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: título de 151 caracteres",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: título vacío",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Validación en servidor: descripción de 1001 caracteres",
+  "resultado": "PASA",
+  "evidencia": "rechazado con mensaje"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Ningún artículo inválido guardado",
+  "resultado": "PASA",
+  "evidencia": "productos: 15 → 15"
+ },
+ {
+  "requisito": "RNF01",
+  "prueba": "CSRF: publicar sin token",
+  "resultado": "PASA",
+  "evidencia": "HTTP 400"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "Un artículo nuevo queda pendiente y no se muestra",
+  "resultado": "PASA",
+  "evidencia": "estado_publicacion=pendiente; fuera de los artículos disponibles; aviso \"Está en revisión\""
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "El dueño ve la insignia \"En revisión\"",
+  "resultado": "PASA",
+  "evidencia": "insignia en Mi perfil"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "No se puede proponer trueque sobre un artículo pendiente",
+  "resultado": "PASA",
+  "evidencia": "redirige con aviso"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "Solo un administrador puede aprobar (validado en servidor)",
+  "resultado": "PASA",
+  "evidencia": "usuario normal → HTTP 403; sigue pendiente"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "El panel abre en Aprobaciones con el artículo pendiente",
+  "resultado": "PASA",
+  "evidencia": "fila pendiente visible; contador del menú=1"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "Aprobar guarda ID, nombre del administrador y fecha",
+  "resultado": "PASA",
+  "evidencia": "aprobado_por_id=1, aprobado_por_nombre=\"Administración Troqly\", fecha_aprobacion=2026-11-19 17:35:34"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "El panel muestra quién aprobó y cuándo",
+  "resultado": "PASA",
+  "evidencia": "Aprobó: Administración Troqly (ID 1)19/11/2026 17:35"
+ },
+ {
+  "requisito": "RF03",
+  "prueba": "Publicación aprobada aparece primero en el listado",
+  "resultado": "PASA",
+  "evidencia": "título mostrado como texto: \"Bicicleta <b>rodada 26</b>\""
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "El dueño recibe aviso de aprobación en el chat",
+  "resultado": "PASA",
+  "evidencia": "mensaje de sistema \"Tu artículo … fue aprobado\""
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "Rechazar exige un motivo",
+  "resultado": "PASA",
+  "evidencia": "sin motivo no se rechaza"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "Rechazar guarda admin, motivo y el dueño lo ve",
+  "resultado": "PASA",
+  "evidencia": "estado=rechazado; motivo visible en Mi perfil"
+ },
+ {
+  "requisito": "RF04",
+  "prueba": "Otro usuario no puede abrir la edición",
+  "resultado": "PASA",
+  "evidencia": "redirigido con aviso"
+ },
+ {
+  "requisito": "RF04",
+  "prueba": "Otro usuario no puede editar por POST directo",
+  "resultado": "PASA",
+  "evidencia": "título sin cambios"
+ },
+ {
+  "requisito": "RF04",
+  "prueba": "El dueño edita su publicación",
+  "resultado": "PASA",
+  "evidencia": "título actualizado"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "Editar un artículo aprobado lo regresa a pendiente",
+  "resultado": "PASA",
+  "evidencia": "pendiente, datos de aprobación borrados y fuera del listado"
+ },
+ {
+  "requisito": "RF04",
+  "prueba": "Editar sin cambiar la foto conserva la foto existente",
+  "resultado": "PASA",
+  "evidencia": "guardado"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "Reaprobación desde el panel",
+  "resultado": "PASA",
+  "evidencia": "artículos 1 y 16 aprobados de nuevo"
+ },
+ {
+  "requisito": "RF05",
+  "prueba": "El enlace GET antiguo no cambia nada",
+  "resultado": "PASA",
+  "evidencia": "perfil.php?toggle_status=1 ignorado"
+ },
+ {
+  "requisito": "RNF01",
+  "prueba": "CSRF: formulario de otro sitio no cambia disponibilidad",
+  "resultado": "PASA",
+  "evidencia": "sin token → 400"
+ },
+ {
+  "requisito": "RF05",
+  "prueba": "No se puede cambiar un artículo ajeno",
+  "resultado": "PASA",
+  "evidencia": "Beto no cambió el artículo 1 de Ana"
+ },
+ {
+  "requisito": "RF05",
+  "prueba": "No disponible desaparece del listado",
+  "resultado": "PASA",
+  "evidencia": "artículo 2 oculto del listado"
+ },
+ {
+  "requisito": "RF05",
+  "prueba": "Se puede volver a activar",
+  "resultado": "PASA",
+  "evidencia": "disponible=1"
+ },
+ {
+  "requisito": "RF08",
+  "prueba": "Editar nombre y teléfono se refleja en el listado",
+  "resultado": "PASA",
+  "evidencia": "nombre nuevo visible en la tarjeta"
+ },
+ {
+  "requisito": "RF08",
+  "prueba": "Datos inválidos rechazados",
+  "resultado": "PASA",
+  "evidencia": "nombre y teléfono inválidos"
+ },
+ {
+  "requisito": "RF08",
+  "prueba": "Sección de configuración (avisos y 2FA)",
+  "resultado": "PASA",
+  "evidencia": "interruptor de avisos y enlace a 2FA"
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "El buscador no aparece al cargar",
+  "resultado": "PASA",
+  "evidencia": "display=none"
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "Sin estado \"En línea\" falso",
+  "resultado": "PASA",
+  "evidencia": "texto ausente"
+ },
+ {
+  "requisito": "RNF02",
+  "prueba": "El buscador no devuelve correos",
+  "resultado": "PASA",
+  "evidencia": "{\"success\":true,\"usuarios\":[{\"id\":3,\"nombre\":\"Beto Ramírez\"}]}"
+ },
+ {
+  "requisito": "RNF02",
+  "prueba": "No se puede buscar por correo",
+  "resultado": "PASA",
+  "evidencia": "búsqueda por correo sin resultados"
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "La API responde JSON",
+  "resultado": "PASA",
+  "evidencia": "application/json; charset=utf-8"
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "Límite de 500 caracteres en servidor",
+  "resultado": "PASA",
+  "evidencia": "501 → 400; 500 (con ñ) → 200"
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "Límite de 500 en el cuadro de texto",
+  "resultado": "PASA",
+  "evidencia": "maxlength=500"
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "Rechaza vacío, a sí mismo e inexistente",
+  "resultado": "PASA",
+  "evidencia": "vacío=400, a sí mismo=400, inexistente=400"
+ },
+ {
+  "requisito": "RNF01",
+  "prueba": "CSRF y método en el chat",
+  "resultado": "PASA",
+  "evidencia": "sin token=400; por GET=405"
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "Enter envía y el mensaje llega en menos de 2 s",
+  "resultado": "PASA",
+  "evidencia": "1480 ms"
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "Sin red se marca \"Mensaje pendiente de envío\"",
+  "resultado": "PASA",
+  "evidencia": "\"Mensaje sin red 17:35 ⚠ Mensaje pendiente de envío Reintentar\""
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "Reintentar entrega el mensaje",
+  "resultado": "PASA",
+  "evidencia": "llega al receptor y desaparece el error"
+ },
+ {
+  "requisito": "RF14",
+  "prueba": "Hora en formato HH:MM",
+  "resultado": "PASA",
+  "evidencia": "17:35"
+ },
+ {
+  "requisito": "RF09",
+  "prueba": "Los mensajes vistos se marcan como leídos",
+  "resultado": "PASA",
+  "evidencia": "sin leer de Beto para Ana con la conversación abierta: 0 (los avisos del administrador siguen sin leer porque esa conversación no está abierta)"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "Nombre con <img onerror> rechazado al registrarse",
+  "resultado": "PASA",
+  "evidencia": "HTTP 400; cuenta no creada; registrado en security.log"
+ },
+ {
+  "requisito": "RNF01",
+  "prueba": "El chat guarda el mensaje ya escapado",
+  "resultado": "PASA",
+  "evidencia": "en la BD: &lt;b&gt;hola&lt;/b&gt; &amp; &quot;comillas&quot; &#039;simples&#039;"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "Mensajes con etiquetas peligrosas se rechazan",
+  "resultado": "PASA",
+  "evidencia": "HTTP 400/400, JSON genérico, nada guardado"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "Intento en el chat registrado con ruta de la API",
+  "resultado": "PASA",
+  "evidencia": "dos líneas en security.log"
+ },
+ {
+  "requisito": "RNF01",
+  "prueba": "El chat decodifica y muestra el texto tal cual (sin interpretar HTML)",
+  "resultado": "PASA",
+  "evidencia": "burbuja: <b>hola</b> & \"comillas\" 'simples' · vista previa: <b>hola</b> & \"comillas\" 'simples'"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "El chat avisa en el navegador antes de enviar <script>",
+  "resultado": "PASA",
+  "evidencia": "alerta: \"Tu mensaje contiene código HTML o JavaScript no permitido (por ejemplo <script>). Quítalo e intenta de nuevo.\""
+ },
+ {
+  "requisito": "RF14",
+  "prueba": "Carga inicial: los 50 más recientes en orden",
+  "resultado": "PASA",
+  "evidencia": "50 mensajes: h71 … h120 (todos con la misma fecha y hora)"
+ },
+ {
+  "requisito": "RF14",
+  "prueba": "Al subir carga los 50 anteriores",
+  "resultado": "PASA",
+  "evidencia": "100 mensajes: h21 … h120"
+ },
+ {
+  "requisito": "RF14",
+  "prueba": "Mensaje de otro día muestra la fecha",
+  "resultado": "PASA",
+  "evidencia": "primer mensaje: \"mensaje de ayer 04/11/2026 10:15\"; sin más mensajes por cargar"
+ },
+ {
+  "requisito": "RF14",
+  "prueba": "Pasados 50 mensajes siguen llegando los nuevos",
+  "resultado": "PASA",
+  "evidencia": "mensaje 122 visible (antes se congelaba)"
+ },
+ {
+  "requisito": "RF15",
+  "prueba": "Solo JPG/PNG de la cuenta del proyecto",
+  "resultado": "PASA",
+  "evidencia": "png=200, gif=400, otro dominio=400"
+ },
+ {
+  "requisito": "RF15",
+  "prueba": "La foto se muestra en la conversación y abre en grande",
+  "resultado": "PASA",
+  "evidencia": "img enlazada con target=_blank"
+ },
+ {
+  "requisito": "RF15",
+  "prueba": "Vista previa antes de enviar y límites del widget",
+  "resultado": "PASA",
+  "evidencia": "miniatura visible; widget: jpg/jpeg/png y 5242880 bytes"
+ },
+ {
+  "requisito": "RF15",
+  "prueba": "Confirmar envía la foto",
+  "resultado": "PASA",
+  "evidencia": "mensaje tipo imagen guardado"
+ },
+ {
+  "requisito": "RF17",
+  "prueba": "\"escribiendo…\" aparece en máx. 2 s",
+  "resultado": "PASA",
+  "evidencia": "1376 ms"
+ },
+ {
+  "requisito": "RF17",
+  "prueba": "Desaparece tras 3 s sin teclear",
+  "resultado": "PASA",
+  "evidencia": "1998 ms después de la última tecla (3 s + intervalo de polling)"
+ },
+ {
+  "requisito": "RF17",
+  "prueba": "Desaparece al enviar",
+  "resultado": "PASA",
+  "evidencia": "indicador vacío tras el envío"
+ },
+ {
+  "requisito": "RF16",
+  "prueba": "Aviso con remitente y 40 caracteres",
+  "resultado": "PASA",
+  "evidencia": "{\"t\":\"Beto Ramírez\",\"b\":\"Aviso de prueba con un texto bastante l…\"}"
+ },
+ {
+  "requisito": "RF16",
+  "prueba": "Clic en el aviso abre la conversación",
+  "resultado": "PASA",
+  "evidencia": "chat.php?usuario_id_destinatario=3"
+ },
+ {
+  "requisito": "RF16",
+  "prueba": "Interruptor guarda la preferencia",
+  "resultado": "PASA",
+  "evidencia": "notificaciones=0"
+ },
+ {
+  "requisito": "RF16",
+  "prueba": "Silenciado no genera avisos",
+  "resultado": "PASA",
+  "evidencia": "0 avisos con el interruptor apagado"
+ },
+ {
+  "requisito": "RF10",
+  "prueba": "No se puede proponer sobre un artículo propio",
+  "resultado": "PASA",
+  "evidencia": "redirigido con aviso"
+ },
+ {
+  "requisito": "RF10",
+  "prueba": "Solo lista mis artículos disponibles",
+  "resultado": "PASA",
+  "evidencia": "opciones: 16, 2, 1"
+ },
+ {
+  "requisito": "RF10",
+  "prueba": "Se crea la propuesta pendiente",
+  "resultado": "PASA",
+  "evidencia": "intercambio 1: pendiente"
+ },
+ {
+  "requisito": "RF10",
+  "prueba": "Se avisa al dueño por el chat",
+  "resultado": "PASA",
+  "evidencia": "Te propongo cambiar mi «Libro de Cálculo de Stewart» por tu «Audífonos inalámbricos». Puedes aceptarla o rechazarla en Propuestas."
+ },
+ {
+  "requisito": "RF10",
+  "prueba": "No se repite una propuesta pendiente",
+  "resultado": "PASA",
+  "evidencia": "aviso de propuesta existente"
+ },
+ {
+  "requisito": "RF10",
+  "prueba": "Un artículo ofrecido no puede estar en dos propuestas pendientes",
+  "resultado": "PASA",
+  "evidencia": "el artículo 1 no aparece y el POST forzado se rechaza"
+ },
+ {
+  "requisito": "RF10",
+  "prueba": "No se puede ofrecer un artículo ajeno",
+  "resultado": "PASA",
+  "evidencia": "POST con artículo de otro usuario rechazado"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "El dueño ve sus propuestas recibidas",
+  "resultado": "PASA",
+  "evidencia": "2 pendientes; contador en la barra: 2"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "El proponente no puede aceptar su propia propuesta",
+  "resultado": "PASA",
+  "evidencia": "rechazado"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "Aceptar: propuesta aceptada y ambos artículos no disponibles",
+  "resultado": "PASA",
+  "evidencia": "estado=aceptado; disponibles: [{\"id\":1,\"disponible\":0},{\"id\":3,\"disponible\":0}]"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "Se cancelan las otras propuestas con esos artículos",
+  "resultado": "PASA",
+  "evidencia": "[{\"s\":3,\"o\":5,\"estado\":\"cancelado\"},{\"s\":1,\"o\":7,\"estado\":\"cancelado\"}]"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "Los artículos intercambiados salen del listado",
+  "resultado": "PASA",
+  "evidencia": "artículos 1 y 3 ausentes"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "El proponente ve el resultado",
+  "resultado": "PASA",
+  "evidencia": "estado \"Aceptada\" en Enviadas"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "Aviso por chat al proponente",
+  "resultado": "PASA",
+  "evidencia": "¡Acepté tu propuesta! Cambiamos tu «Libro de Cálculo de Stewart» por mi «Audífonos inalámbricos». Acordemos la entrega por aquí."
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "No se puede aceptar dos veces",
+  "resultado": "PASA",
+  "evidencia": "segundo intento rechazado"
+ },
+ {
+  "requisito": "RF05",
+  "prueba": "Un artículo intercambiado no se puede reactivar",
+  "resultado": "PASA",
+  "evidencia": "sin botón de disponibilidad"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "Rechazar",
+  "resultado": "PASA",
+  "evidencia": "estado=rechazado; el artículo sigue disponible"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "Cancelar (solo quien la envió)",
+  "resultado": "PASA",
+  "evidencia": "Ana no puede cancelar; Carla sí"
+ },
+ {
+  "requisito": "RF11",
+  "prueba": "No se acepta si un artículo ya no está disponible",
+  "resultado": "PASA",
+  "evidencia": "transacción revertida; el artículo 8 sigue disponible"
+ },
+ {
+  "requisito": "RF12",
+  "prueba": "No se puede reportar lo propio",
+  "resultado": "PASA",
+  "evidencia": "redirigido"
+ },
+ {
+  "requisito": "RF12",
+  "prueba": "Reporte con motivo",
+  "resultado": "PASA",
+  "evidencia": "{\"motivo\":\"Fraude o engaño\",\"estado\":\"pendiente\"}"
+ },
+ {
+  "requisito": "RF12",
+  "prueba": "No se puede reportar dos veces",
+  "resultado": "PASA",
+  "evidencia": "aviso \"Ya reportaste\" y un solo registro"
+ },
+ {
+  "requisito": "RF12",
+  "prueba": "Motivo fuera de la lista rechazado",
+  "resultado": "PASA",
+  "evidencia": "rechazado"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "El chat muestra la leyenda \"Artículo «…» en revisión\"",
+  "resultado": "PASA",
+  "evidencia": "\"Artículo «Patineta clásica» en revisión: un administrador debe aprobarlo antes de continuar con el trueque.\""
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "No se acepta un trueque con un artículo en revisión",
+  "resultado": "PASA",
+  "evidencia": "propuesta sigue pendiente y la mochila disponible"
+ },
+ {
+  "requisito": "RF21",
+  "prueba": "Al aprobarlo la leyenda desaparece sola",
+  "resultado": "PASA",
+  "evidencia": "la leyenda se oculta en la siguiente consulta del chat"
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "Usuario normal no entra al panel",
+  "resultado": "PASA",
+  "evidencia": "HTTP 403 \"Acceso denegado\""
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "El administrador ve los reportes",
+  "resultado": "PASA",
+  "evidencia": "1 reporte en la tabla"
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "Ocultar: la publicación sale del listado y el reporte se resuelve",
+  "resultado": "PASA",
+  "evidencia": "oculto=1; estado=resuelto"
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "Una cuenta suspendida pierde la sesión abierta",
+  "resultado": "PASA",
+  "evidencia": "expulsada en la siguiente petición"
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "Una cuenta suspendida no inicia sesión",
+  "resultado": "PASA",
+  "evidencia": "mensaje \"Tu cuenta está suspendida\""
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "Publicaciones de cuentas suspendidas no se muestran",
+  "resultado": "PASA",
+  "evidencia": "el juego de desarmadores de Fernando ya no aparece"
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "Un usuario normal no puede ejecutar acciones de moderación",
+  "resultado": "PASA",
+  "evidencia": "HTTP 403"
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "Eliminar una publicación sin trueques",
+  "resultado": "PASA",
+  "evidencia": "artículo 15 eliminado"
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "No se elimina una publicación con trueques (se sugiere ocultar)",
+  "resultado": "PASA",
+  "evidencia": "protegida por integridad"
+ },
+ {
+  "requisito": "RF13",
+  "prueba": "El administrador consulta el registro de seguridad",
+  "resultado": "PASA",
+  "evidencia": "74 eventos visibles"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "Inyección SQL en formularios: detenida con error genérico",
+  "resultado": "PASA",
+  "evidencia": "login.php:400, login.php:400, recuperar.php:400; la base no se tocó"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "Variantes codificadas, mayúsculas, ancho completo y byte nulo bloqueadas",
+  "resultado": "PASA",
+  "evidencia": "9/9 bloqueadas (doble URL-encoding, entidades HTML, <svg onload>, javascript:, ＜script＞, \\0, nombre de campo)"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "Cada intento en security.log con fecha y hora exacta, IP, ruta y motivo",
+  "resultado": "PASA",
+  "evidencia": "12 líneas; ej.: [2026-11-19 17:36:26.820 -06:00] IP=127.0.0.1 | POST /login.php | Motivo: SQLi - condición siempre verdadera tras una comilla | Campo: email | Usuario"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "security.log es un archivo dedicado (no se mezcla con seguridad.log)",
+  "resultado": "PASA",
+  "evidencia": "logs/security.log separado de logs/seguridad.log"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "Texto normal no se bloquea (sin falsos positivos)",
+  "resultado": "PASA",
+  "evidencia": "8/8: O'Reilly · Rock & roll · 50% de descuento · Te doy <3 por él · libro \"nuevo\" · drop de agua · select de fútbol · and 1 más"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "security.log no es accesible desde el navegador",
+  "resultado": "PASA",
+  "evidencia": "logs/.htaccess: \"Require all denied\" (Apache/XAMPP responde 403)"
+ },
+ {
+  "requisito": "RNF12",
+  "prueba": "100 % de consultas con sentencias preparadas",
+  "resultado": "PASA",
+  "evidencia": "27 archivos PHP revisados: sin query()/exec() con datos, LIMIT enlazado"
+ },
+ {
+  "requisito": "RNF10",
+  "prueba": "Eventos de seguridad registrados",
+  "resultado": "PASA",
+  "evidencia": "login_ok, login_fallido, cuenta_bloqueada, recuperacion_solicitada, password_cambiado, 2fa_activado, 2fa_desactivado, entrada_rechazada, csrf_rechazado, moderacion_suspender"
+ },
+ {
+  "requisito": "RNF10",
+  "prueba": "El log no guarda contraseñas",
+  "resultado": "PASA",
+  "evidencia": "ninguna contraseña de prueba en el log"
+ },
+ {
+  "requisito": "RNF11",
+  "prueba": "Límite de 20 mensajes por minuto",
+  "resultado": "PASA",
+  "evidencia": "mensaje 22 → HTTP 429"
+ },
+ {
+  "requisito": "RNF05",
+  "prueba": "Todas las páginas con viewport",
+  "resultado": "PASA",
+  "evidencia": "11 de 11"
+ },
+ {
+  "requisito": "RNF05",
+  "prueba": "Sin desplazamiento horizontal a 375 px",
+  "resultado": "PASA",
+  "evidencia": "ninguna página se desborda"
+ },
+ {
+  "requisito": "RNF05",
+  "prueba": "Menú móvil se abre y cierra; logo visible",
+  "resultado": "PASA",
+  "evidencia": "cerrado=none, abierto=block, logo cargado=true"
+ },
+ {
+  "requisito": "RNF05",
+  "prueba": "Chat en el teléfono: una columna",
+  "resultado": "PASA",
+  "evidencia": "al abrir la conversación se oculta la lista"
+ },
+ {
+  "requisito": "RNF04",
+  "prueba": "Carga de la página de inicio",
+  "resultado": "PASA",
+  "evidencia": "33 ms (servidor local)"
+ },
+ {
+  "requisito": "Calidad",
+  "prueba": "Sin errores internos durante las pruebas",
+  "resultado": "PASA",
+  "evidencia": "logs/errores.log vacío"
+ },
+ {
+  "requisito": "Calidad",
+  "prueba": "Sin advertencias de PHP",
+  "resultado": "PASA",
+  "evidencia": "ninguna"
+ }
+]

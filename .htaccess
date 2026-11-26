@@ -1,0 +1,11 @@
+# Troqly · reglas de Apache (XAMPP lee este archivo con AllowOverride All)
+Options -Indexes
+DirectoryIndex index.php
+
+# Archivos ocultos (.env, .git, .htaccess) y respaldos o documentos internos
+<FilesMatch "(^\.|\.(sql|log|md|env|bak|json|lock|ini)$)">
+    Require all denied
+</FilesMatch>
+
+# Carpetas de respaldo
+RedirectMatch 403 ^/.*/_respaldo[^/]*/

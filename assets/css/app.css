@@ -1,0 +1,108 @@
+/* Troqly - componentes propios (botones, formularios, tarjetas, estados). Se carga después de style.css. */
+
+body { color: #1f2937; }
+:focus-visible { outline: 3px solid #34d399; outline-offset: 2px; }
+
+.icon-svg { width: 24px; height: 24px; }
+.gradient-emerald { background-image: linear-gradient(135deg, #34d399, #059669); }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.625rem 1.25rem; border-radius: 9999px; font-weight: 600; font-size: 0.95rem;
+  border: 1px solid transparent; cursor: pointer; text-align: center; line-height: 1.25;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+.btn.hidden { display: none; }
+.btn-chico { padding: 0.375rem 0.875rem; font-size: 0.85rem; }
+.btn-primario { background: #047857; color: #ffffff; }
+.btn-primario:hover { background: #065f46; }
+.btn-secundario { background: #ffffff; color: #374151; border-color: #d1d5db; }
+.btn-secundario:hover { background: #f9fafb; border-color: #9ca3af; }
+.btn-peligro { background: #ffffff; color: #b91c1c; border-color: #fca5a5; }
+.btn-peligro:hover { background: #fef2f2; }
+
+.enlace { color: #047857; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.enlace:hover { color: #065f46; }
+.nav-enlace { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+.badge { display: inline-flex; min-width: 1.25rem; height: 1.25rem; padding: 0 0.35rem; align-items: center; justify-content: center; border-radius: 9999px; background: #dc2626; color: #fff; font-size: 0.7rem; font-weight: 700; }
+.badge.hidden { display: none; }
+
+/* Formularios */
+.etiqueta { display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 0.25rem; }
+.campo {
+  width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; background: #ffffff;
+  font-size: 1rem; color: #111827;
+}
+.campo:focus { outline: none; border-color: #059669; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+.campo-error { border-color: #dc2626; }
+.campo-ok { border-color: #059669; }
+.campo-chico { padding: 0.35rem 0.6rem; font-size: 0.85rem; min-width: 10rem; }
+
+/* Aviso de artículo en revisión (chat) y botón bloqueado con cuenta regresiva (login) */
+.aviso-revision { background: #fef9c3; color: #854d0e; border-bottom: 1px solid #fde68a; padding: 0.5rem 1rem; font-size: 0.875rem; }
+.aviso-revision.hidden { display: none; }
+.btn[disabled], .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.ayuda { font-size: 0.8rem; color: #6b7280; margin-top: 0.25rem; min-height: 0; }
+.error-campo { font-size: 0.85rem; color: #b91c1c; margin-top: 0.25rem; }
+.error-campo.hidden { display: none; }
+.reglas-password { margin-top: 0.4rem; font-size: 0.8rem; color: #6b7280; }
+.reglas-password li::before { content: '○ '; }
+.reglas-password li.cumple { color: #047857; }
+.reglas-password li.cumple::before { content: '✓ '; }
+input[type="checkbox"], input[type="radio"] { width: 1.1rem; height: 1.1rem; accent-color: #047857; flex-shrink: 0; }
+
+/* Tarjetas y alertas */
+.tarjeta { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 0.875rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+.alerta { padding: 0.75rem 1rem; border-radius: 0.6rem; font-size: 0.9rem; border: 1px solid transparent; }
+.alerta-exito { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.alerta-error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+.alerta-info { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+
+/* Estados */
+.estado { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; margin-right: 0.25rem; }
+.estado-pendiente { background: #fef9c3; color: #854d0e; }
+.estado-aceptado, .estado-resuelto, .estado-disponible, .estado-aprobado { background: #d1fae5; color: #065f46; }
+.estado-rechazado { background: #fee2e2; color: #991b1b; }
+.estado-cancelado, .estado-descartado { background: #f3f4f6; color: #4b5563; }
+
+/* Pestañas */
+.pestanas { display: flex; gap: 0.5rem; border-bottom: 1px solid #e5e7eb; overflow-x: auto; }
+.pestana { padding: 0.6rem 1rem; color: #4b5563; border-bottom: 3px solid transparent; white-space: nowrap; }
+.pestana.activa { color: #047857; border-bottom-color: #047857; font-weight: 600; }
+
+/* Interruptor */
+.interruptor { width: 3rem; height: 1.75rem; border-radius: 9999px; background: #d1d5db; border: none; position: relative; cursor: pointer; padding: 0; }
+.interruptor span { position: absolute; top: 0.2rem; left: 0.2rem; width: 1.35rem; height: 1.35rem; border-radius: 9999px; background: #fff; transition: left 150ms; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.interruptor.encendido { background: #047857; }
+.interruptor.encendido span { left: 1.45rem; }
+
+/* Proponer trueque */
+.opcion-articulo { cursor: pointer; }
+.opcion-articulo:has(input:checked) { border-color: #047857; box-shadow: 0 0 0 2px #a7f3d0; }
+
+/* 2FA */
+.qr-caja { width: 220px; max-width: 100%; margin: 0.75rem 0; }
+.qr-caja svg { width: 100%; height: auto; display: block; }
+.clave-2fa { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.05rem; letter-spacing: 0.05em; background: #f3f4f6; padding: 0.5rem 0.75rem; border-radius: 0.5rem; overflow-wrap: anywhere; }
+.lista-pasos { list-style: decimal; padding-left: 1.25rem; }
+
+/* Tablas de administración */
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.tabla th { text-align: left; font-weight: 600; color: #374151; background: #f9fafb; padding: 0.6rem 0.75rem; border-bottom: 1px solid #e5e7eb; }
+.tabla td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #f3f4f6; vertical-align: middle; }
+
+/* Textos legales */
+.legal h2 { font-size: 1.15rem; font-weight: 600; color: #111827; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.legal p, .legal li { color: #374151; line-height: 1.65; margin-bottom: 0.5rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+
+/* Marca Troqly (logotipo oficial) */
+.logo-barra { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.marca-texto { font-size: 1.35rem; font-weight: 800; color: #0b5e3c; letter-spacing: -0.01em; }
+.logo-pie { width: 2.25rem; height: 2.25rem; object-fit: contain; background: #ffffff; border-radius: 9999px; padding: 2px; }
+.logo-acceso { display: block; width: 9rem; height: auto; margin: 0 auto 1.25rem; }
+.logo-portada { width: 11rem; height: auto; }
+@media (max-width: 767px) { .logo-portada { width: 8.5rem; margin: 0 auto; } }
+.whitespace-pre-wrap { white-space: pre-wrap; word-break: break-all; }

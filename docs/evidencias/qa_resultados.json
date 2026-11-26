@@ -1,0 +1,187 @@
+[
+ {
+  "id": "RF01-terminos",
+  "resultado": "FALLA",
+  "evidencia": "No existe casilla de términos y condiciones en registro.php"
+ },
+ {
+  "id": "RF01-politica",
+  "resultado": "FALLA",
+  "evidencia": "Contraseña \"a\" y teléfono \"abc\": cuenta creada"
+ },
+ {
+  "id": "RF01-duplicado",
+  "resultado": "PASA",
+  "evidencia": "Correo repetido muestra mensaje"
+ },
+ {
+  "id": "RF19-bloqueo",
+  "resultado": "FALLA",
+  "evidencia": "7 intentos fallidos seguidos sin bloqueo"
+ },
+ {
+  "id": "RF02-login",
+  "resultado": "PASA",
+  "evidencia": "Credenciales correctas redirigen a index.php (tras 7 fallos, sin bloqueo)"
+ },
+ {
+  "id": "RF02-regenerar-sesion",
+  "resultado": "FALLA",
+  "evidencia": "PHPSESSID antes=3fg2qp después=3fg2qp (fijación de sesión)"
+ },
+ {
+  "id": "RNF01-cookie",
+  "resultado": "FALLA",
+  "evidencia": "HttpOnly=false SameSite=Lax"
+ },
+ {
+  "id": "RF03-validacion",
+  "resultado": "FALLA",
+  "evidencia": "POST sin foto y categoría \"Inventada\" fue aceptado por el servidor"
+ },
+ {
+  "id": "RNF01-XSS-imagen_url",
+  "resultado": "FALLA",
+  "evidencia": "XSS almacenado ejecutado en index.php mediante imagen_url (Apéndice B #1)"
+ },
+ {
+  "id": "RF05-CSRF",
+  "resultado": "PASA",
+  "evidencia": "Una etiqueta <img> en otro sitio no cambió la disponibilidad (el navegador no envía la cookie, SameSite=Lax por defecto)"
+ },
+ {
+  "id": "RF05-ajeno",
+  "resultado": "PASA",
+  "evidencia": "Ana no puede cambiar el artículo de Beto"
+ },
+ {
+  "id": "RF04-ajeno",
+  "resultado": "PASA",
+  "evidencia": "Ana redirigida al intentar editar artículo de Beto"
+ },
+ {
+  "id": "RF04-POST-ajeno",
+  "resultado": "PASA",
+  "evidencia": "POST directo con product_id ajeno rechazado"
+ },
+ {
+  "id": "RF06-privacidad",
+  "resultado": "PASA",
+  "evidencia": "El HTML del listado no contiene teléfono ni correo (la consulta sí selecciona u.telefono)"
+ },
+ {
+  "id": "RF09-modal-inicial",
+  "resultado": "FALLA",
+  "evidencia": "Al abrir chat.php el buscador modal tiene display=flex (style inline con \"display:none\" y después \"display:flex\")"
+ },
+ {
+  "id": "RNF02-busqueda-email",
+  "resultado": "FALLA",
+  "evidencia": "buscar_usuarios devuelve: {\"success\":true,\"usuarios\":[{\"id\":2,\"nombre\":\"Beto\",\"email\":\"beto@test.mx\"},{\"id\":3,\"nombr"
+ },
+ {
+  "id": "RNF02-enumeracion",
+  "resultado": "FALLA",
+  "evidencia": "Se puede buscar a un usuario por su correo (enumeración)"
+ },
+ {
+  "id": "API-content-type",
+  "resultado": "FALLA",
+  "evidencia": "Content-Type de la API: text/html; charset=UTF-8"
+ },
+ {
+  "id": "RF09-limite500",
+  "resultado": "FALLA",
+  "evidencia": "Mensaje de 10 000 caracteres -> HTTP 200"
+ },
+ {
+  "id": "RF09-a-si-mismo",
+  "resultado": "FALLA",
+  "evidencia": "Mensaje a sí mismo -> HTTP 200"
+ },
+ {
+  "id": "RF09-destino-inexistente",
+  "resultado": "FALLA",
+  "evidencia": "Destinatario 999 -> HTTP 500 {\"error\":\"Error al enviar el mensaje\"}"
+ },
+ {
+  "id": "RNF01-CSRF-chat",
+  "resultado": "INFO",
+  "evidencia": "enviar_mensaje lee POST sin token CSRF; cualquier sitio puede enviar un formulario POST en nombre del usuario"
+ },
+ {
+  "id": "RNF01-XSS-chat",
+  "resultado": "NO CONCLUYENTE",
+  "evidencia": "No ejecutado — en la copia con SQLite la consulta de contactos no devolvió la conversación; se repitió con las funciones reales de chat.php (ver pruebas XSS-*)"
+ },
+ {
+  "id": "RF09-entrega",
+  "resultado": "MEDIDO",
+  "evidencia": "Mensaje visible para el receptor en 1207 ms (meta < 2000 ms)"
+ },
+ {
+  "id": "RF14-50-recientes",
+  "resultado": "FALLA",
+  "evidencia": "Tras 58 mensajes: \"msg 55\" visible=false; mensajes viejos visibles=true. La conversación deja de mostrar mensajes nuevos al pasar de 50."
+ },
+ {
+  "id": "RF09-estado-en-linea",
+  "resultado": "FALLA",
+  "evidencia": "Encabezado muestra \"En línea\" fijo, sin dato real de presencia"
+ },
+ {
+  "id": "RNF01-XSS-nombre",
+  "resultado": "NO CONCLUYENTE",
+  "evidencia": "No ejecutado — en la copia con SQLite la consulta de contactos no devolvió la conversación; se repitió con las funciones reales de chat.php (ver pruebas XSS-*)"
+ },
+ {
+  "id": "RF02-logout",
+  "resultado": "PASA",
+  "evidencia": "Tras logout, chat.php redirige a login"
+ },
+ {
+  "id": "API-sin-sesion",
+  "resultado": "PASA",
+  "evidencia": "API sin sesión -> HTTP 401"
+ },
+ {
+  "id": "RNF05-menu-movil",
+  "resultado": "FALLA",
+  "evidencia": "Menú móvil: al cargar display=block; tras tocar el botón display=block (no hay JS ni CSS para .mobile-menu)"
+ },
+ {
+  "id": "UI-logo",
+  "resultado": "FALLA",
+  "evidencia": "La clase .gradient-emerald no está definida en ningún CSS: el logo queda blanco sobre blanco"
+ },
+ {
+  "id": "RNF05-scroll-horizontal",
+  "resultado": "PASA",
+  "evidencia": "Ancho del documento a 375 px: 375"
+ },
+ {
+  "id": "RF05-CSRF-enlace",
+  "resultado": "FALLA",
+  "evidencia": "Un enlace en una página externa hacia perfil.php?toggle_status=1 cambió la disponibilidad del artículo de la víctima"
+ },
+ {
+  "id": "XSS-lista-nombre",
+  "resultado": "FALLA",
+  "evidencia": "actualizarListaContactos() ejecutó <img onerror> puesto en el nombre del contacto"
+ },
+ {
+  "id": "XSS-lista-ultimo-mensaje",
+  "resultado": "FALLA",
+  "evidencia": "actualizarListaContactos() ejecutó <img onerror> puesto en el último mensaje"
+ },
+ {
+  "id": "XSS-encabezado-chat",
+  "resultado": "FALLA",
+  "evidencia": "mostrarChat() ejecutó <img onerror> puesto en el nombre del contacto"
+ },
+ {
+  "id": "XSS-buscador",
+  "resultado": "FALLA",
+  "evidencia": "actualizarListaUsuarios() ejecutó <img onerror> puesto en el nombre"
+ }
+]

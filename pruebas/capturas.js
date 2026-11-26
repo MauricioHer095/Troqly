@@ -1,0 +1,12 @@
+const { chromium } = require('playwright');
+const B='http://127.0.0.1:8100/', O=__dirname+'/evidencias/';
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1280,height:860}});const p=await c.newPage();
+await p.goto(B+'index.php');await p.screenshot({path:O+'pc_inicio.png',fullPage:true});
+await p.goto(B+'registro.php');await p.fill('#password','abc1');await p.screenshot({path:O+'pc_registro.png'});
+await p.goto(B+'login.php');await p.fill('#email','beto@troqly.test');await p.fill('#password','Troqly2026');await Promise.all([p.waitForLoadState('load'),p.click('main button[type=submit]')]);
+await p.goto(B+'propuestas.php');await p.screenshot({path:O+'pc_propuestas.png',fullPage:true});
+await p.goto(B+'perfil.php');await p.screenshot({path:O+'pc_perfil.png',fullPage:true});
+await p.goto(B+'proponer.php?producto=9');await p.screenshot({path:O+'pc_proponer.png'});
+await p.goto(B+'chat.php?usuario_id_destinatario=2');await p.waitForTimeout(1500);await p.screenshot({path:O+'pc_chat.png'});
+await p.goto(B+'seguridad_2fa.php');await p.screenshot({path:O+'pc_2fa.png',fullPage:true});
+await b.close();})();

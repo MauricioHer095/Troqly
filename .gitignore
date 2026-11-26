@@ -1,0 +1,35 @@
+# ===== Troqly · archivos que NO van al repositorio =====
+# Secretos y configuración local
+config/.env
+.env
+
+# Logs (se conservan las carpetas y su protección)
+logs/*
+!logs/.htaccess
+!logs/.gitkeep
+
+# Respaldos, entregas y volcados con datos reales
+_respaldo*/
+_entregas/
+*.zip
+*.sql.bak
+database/troqly_db.sql
+database/chat_create_table.sql
+
+# Archivos crudos de MySQL
+*.frm
+*.ibd
+
+# Pruebas: base temporal, dependencias y capturas generadas
+pruebas/test.db
+pruebas/*.db
+pruebas/node_modules/
+pruebas/evidencias/
+node_modules/
+
+# Editor y sistema operativo
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
