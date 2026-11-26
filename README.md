@@ -1,7 +1,7 @@
 # Troqly · Plataforma web de trueque de artículos
 
 Proyecto escolar del TecNM Campus Querétaro (Ingeniería en Sistemas Computacionales).
-Versión 3.1 · 21 de noviembre de 2026 · requisitos en `docs/SRS_Troqly_v1.4.md`.
+Versión 3.1 · 26 de noviembre de 2026 · requisitos en `docs/SRS_Troqly_v1.5.md`.
 
 > **Para instalar o actualizar, sigue [`INSTALACION.md`](INSTALACION.md) paso a paso.** Si ya tenías la v2, tienes que correr `database/migracion_v2_a_v3.sql` o la página mostrará «Algo salió mal».
 Novedades de seguridad de la v3.0 (aprobación de artículos, bloqueo con correo, filtro XSS/SQLi, `logs/security.log`): ver **`LEEME_v3_SEGURIDAD.md`**.
@@ -109,3 +109,22 @@ git commit -m "Troqly v2"
 ## Estilos
 
 Ver `assets/css/LEEME_estilos.md` si agregan clases nuevas de Tailwind.
+
+## Repositorio Git
+
+El proyecto es un repositorio Git (rama `main`). `.gitignore` deja fuera `config/.env`, los logs, los respaldos `_respaldo*`, `_entregas`, la base de pruebas y las carpetas del editor. Apache bloquea `/.git` desde el navegador.
+
+```bash
+git status                       # qué cambió
+git add -A && git commit -m "Describe el cambio"
+git log --oneline                # historial
+```
+
+Para subirlo a GitHub: crea un repositorio **privado** vacío (sin README) y ejecuta
+
+```bash
+git remote add origin https://github.com/<USUARIO>/troqly.git
+git push -u origin main
+```
+
+Antes de cada commit corre las pruebas (`pruebas/LEEME.md`) y nunca agregues `config/.env`.
